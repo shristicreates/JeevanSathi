@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: soulmate_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: soulmate
+      POSTGRES_PASSWORD: soulmate_dev_password
+      POSTGRES_DB: soulmate
+    ports:
+      - "5432:5432"
+    volumes:
+      - soulmate_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U soulmate -d soulmate"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  soulmate_pgdata:
